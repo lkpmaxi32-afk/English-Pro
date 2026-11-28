@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">English Pro</string>
+    <string name="subtitle">Inglés para Programadores</string>
+    
+    <!-- Home Screen -->
+    <string name="hello_maxi">¡Hola Maxi! 👋</string>
+    <string name="lets_practice">Vamos a practicar hoy</string>
+    <string name="select_level">Selecciona tu nivel</string>
+    <string name="progress_today">Progreso hoy</string>
+    <string name="completed">completado</string>
+    <string name="learning_modules">Módulos de Aprendizaje</string>
+    <string name="start_practice">Iniciar Práctica Hoy</string>
+    
+    <!-- Modules -->
+    <string name="programacion">Programación</string>
+    <string name="programacion_desc">Vocabulario de testing y QA</string>
+    <string name="llamadas">Simulador de Llamadas</string>
+    <string name="llamadas_desc">Practica daily meetings</string>
+    <string name="diccionario">Mi Diccionario</string>
+    <string name="diccionario_desc">Palabras guardadas</string>
+    <string name="basquet">Recreo - Básquet</string>
+    <string name="basquet_desc">Frases de cancha</string>
+    <string name="agentforce">Agentforce y Trabajo</string>
+    <string name="agentforce_desc">Prepárate para trabajar</string>
+    
+    <!-- Buttons -->
+    <string name="practice">Practicar</string>
+    <string name="back">Volver</string>
+    <string name="next">Siguiente</string>
+    <string name="verify">Verificar</string>
+    <string name="record">Grabar</string>
+    <string name="stop">Detener</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    
+    <!-- Notifications -->
+    <string name="streak">Racha</string>
+    <string name="points">Puntos</string>
+    <string name="badges">Insignias</string>
+    <string name="level">Nivel</string>
+</resources>

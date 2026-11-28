@@ -1,0 +1,16 @@
+package com.englishpro.app.services
+
+import android.app.Service
+import android.content.Intent
+import android.os.IBinder
+import android.speech.RecognitionListener
+import android.speech.SpeechRecognizer
+import android.content.Context
+
+class SpeechRecognitionService : Service() {
+
+    private var speechRecognizer: SpeechRecognizer? = null
+    private var listeners = mutableListOf<SpeechRecognitionListener>()
+
+    interface SpeechRecognitionListener {
+        fun onSpeechStart()\n        fun onSpeechEnd()\n        fun onResult(text: String)\n        fun onError(errorCode: Int)\n    }\n\n    override fun onBind(intent: Intent?): IBinder? = null\n\n    override fun onCreate() {\n        super.onCreate()\n        initializeSpeechRecognizer()\n    }\n\n    private fun initializeSpeechRecognizer() {\n        if (SpeechRecognizer.isRecognitionAvailable(this)) {\n            speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this)\n            speechRecognizer?.setRecognitionListener(object : RecognitionListener {\n                override fun onReadyForSpeech(params: android.os.Bundle?) {\n                    listeners.forEach { it.onSpeechStart() }\n                }\n\n                override fun onBeginningOfSpeech() {}\n\n                override fun onRmsChanged(rmsdB: Float) {}\n\n                override fun onBufferReceived(buffer: ByteArray?) {}\n\n                override fun onEndOfSpeech() {\n                    listeners.forEach { it.onSpeechEnd() }\n                }\n\n                override fun onError(error: Int) {\n                    listeners.forEach { it.onError(error) }\n                }\n\n                override fun onResults(results: android.os.Bundle?) {\n                    val matches = results?.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)\n                    if (!matches.isNullOrEmpty()) {\n                        listeners.forEach { it.onResult(matches[0]) }\n                    }\n                }\n\n                override fun onPartialResults(partialResults: android.os.Bundle?) {}\n\n                override fun onEvent(eventType: Int, params: android.os.Bundle?) {}\n            })\n        }\n    }\n\n    fun startListening(language: String = \"en-US\") {\n        val intent = Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {\n            putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)\n            putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, language)\n            putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)\n        }\n        speechRecognizer?.startListening(intent)\n    }\n\n    fun stopListening() {\n        speechRecognizer?.stopListening()\n    }\n\n    fun addListener(listener: SpeechRecognitionListener) {\n        listeners.add(listener)\n    }\n\n    fun removeListener(listener: SpeechRecognitionListener) {\n        listeners.remove(listener)\n    }\n\n    override fun onDestroy() {\n        super.onDestroy()\n        speechRecognizer?.destroy()\n    }\n}\n

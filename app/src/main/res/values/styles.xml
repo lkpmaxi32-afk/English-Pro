@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Application Theme -->
+    <style name="Theme.EnglishPro" parent="android:Theme.Material.Light">
+        <item name="android:colorPrimary">@color/purple_main</item>
+        <item name="android:colorPrimaryDark">@color/dark_blue</item>
+        <item name="android:colorAccent">@color/light_blue</item>
+    </style>
+</resources>
